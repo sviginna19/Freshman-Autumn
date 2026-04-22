@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Осінь Першокурсника 2026 | НЛТУ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #000;
+            --text-color: #fff;
+            --accent: #ff4500;
+            --card-bg: #111;
+            --chat-left: #1a1a1a;
+            --chat-right: #252525;
+            --hero-shadow: none;
+        }
+
+        .light-theme {
+            --bg-color: #f9f9f9;
+            --text-color: #111;
+            --card-bg: #fff;
+            --chat-left: #eee;
+            --chat-right: #e0e0e0;
+            --hero-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            transition: background-color 0.4s ease;
+            overflow-x: hidden; 
+        }
+
+        /* ЕФЕКТ ВИПЛИВАННЯ ТУДИ-СЮДИ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-container { padding: 15px; height: 80vh; }
+        .hero {
+            height: 100%; width: 100%; border-radius: 25px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('photo_2025-11-05_18-51-08.jpg') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        
+        .hero h1 { 
+            font-size: clamp(2rem, 8vw, 4rem); 
+            font-weight: 900; 
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            text-shadow: var(--hero-shadow);
+        }
+
+        .btn-ticket {
+            background: var(--accent); color: #fff; padding: 16px 40px;
+            border-radius: 40px; text-decoration: none; font-weight: 800;
+            box-shadow: 0 10px 20px rgba(255, 69, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        /* НОУТБУК */
+        .showcase { padding: 40px 20px; text-align: center; }
+        .laptop-container {
+            max-width: 650px; margin: 0 auto; border: 8px solid #333;
+            border-radius: 15px 15px 0 0; background: #222; aspect-ratio: 16/10;
+            overflow: hidden; position: relative;
+        }
+        .scrolling-image { display: flex; width: 300%; height: 100%; position: absolute; animation: slider 12s infinite; }
+        .scrolling-image img { width: 33.333%; height: 100%; object-fit: cover; }
+        .laptop-base { max-width: 750px; height: 12px; background: #444; margin: 0 auto 30px; border-radius: 0 0 15px 15px; }
+        @keyframes slider { 0%, 25% { transform: translateX(0); } 33%, 58% { transform: translateX(-33.333%); } 66%, 91% { transform: translateX(-66.666%); } 100% { transform: translateX(0); } }
+
+        /* ЦИТАТА */
+        .apollo-quote {
+            background: var(--accent); padding: 12px 0; margin: 20px 0;
+            transform: rotate(-1deg); overflow: hidden; display: flex;
+        }
+        .quote-track { display: flex; white-space: nowrap; animation: marquee 30s linear infinite; }
+        .quote-item { font-size: 1.1rem; font-weight: 900; color: #fff; padding-right: 50px; }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* КНОПКИ ПРОГРАМИ */
+        .program-btns { display: flex; justify-content: center; gap: 12px; margin: 30px 0; flex-wrap: wrap; }
+        .p-btn {
+            background: #1a1a1a; border: 1.5px solid var(--accent); color: #fff;
+            padding: 12px 24px; border-radius: 12px; cursor: pointer; 
+            font-weight: 700; transition: 0.4s;
+        }
+        .p-btn:hover { background: var(--accent); box-shadow: 0 0 15px var(--accent); }
+        .light-theme .p-btn { background: #fff; color: #111; }
+
+        /* ВІДГУКИ */
+        .reviews { max-width: 600px; margin: 40px auto; display: flex; flex-direction: column; gap: 15px; padding: 0 20px; }
+        .message { padding: 15px; border-radius: 18px; max-width: 85%; }
+        .msg-left { background: var(--chat-left); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .msg-right { background: var(--chat-right); align-self: flex-end; border-bottom-right-radius: 4px; text-align: right; }
+         .msg-left { background: var(--chat-left); align-self: flex-start; border-bottom-left-radius: 4px; }
+
+        /* FAQ */
+        .faq-section { max-width: 800px; margin: 50px auto; padding: 0 20px; }
+        .faq-item { border-bottom: 1px solid rgba(128,128,128,0.2); overflow: hidden; }
+        .faq-header { padding: 20px 0; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .plus-icon { font-size: 1.5rem; color: var(--accent); transition: transform 0.4s ease; }
+        .faq-answer { max-height: 0; opacity: 0; transition: all 0.5s cubic-bezier(0, 1, 0, 1); color: #888; }
+        .faq-item.active .faq-answer { max-height: 200px; opacity: 1; padding-bottom: 20px; transition: all 0.5s cubic-bezier(1, 0, 1, 0); }
+        .faq-item.active .plus-icon { transform: rotate(45deg); }
+
+        /* ФІДБЕК */
+        .feedback { text-align: center; padding: 60px 20px; }
+        .insta-btn {
+            display: inline-flex; align-items: center; gap: 12px;
+            border: 2px solid var(--accent); color: var(--accent); padding: 15px 40px;
+            border-radius: 50px; text-decoration: none; font-weight: 800; margin-bottom: 25px;
+        }
+       .social-icons a { 
+    color: var(--text-color); 
+    font-size: 2.5rem; 
+    margin: 0 15px; 
+    text-decoration: none;
+    transition: 0.3s;
+}
+.social-icons a:hover {
+    color: var(--accent);
+}
+
+        /* ФУТЕР */
+        footer { padding: 50px 20px; text-align: center; border-top: 1px solid rgba(128,128,128,0.1); }
+        .footer-logo { color: var(--accent); font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+
+        .theme-switch { 
+            position: fixed; bottom: 25px; right: 25px; z-index: 1000; cursor: pointer; 
+            background: var(--accent); border: 3px solid #fff; width: 55px; height: 55px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        .theme-switch div { width: 22px; height: 22px; border: 3px solid #fff; border-radius: 50%; position: relative; }
+        .theme-switch div::after { content: ''; position: absolute; right: -2px; top: -3px; width: 50%; height: 100%; background: #fff; border-radius: 0 15px 15px 0; border: 3px solid #fff; }
+
+        .modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.8);
+            align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease;
+        }
+        .modal.show { display: flex; opacity: 1; }
+        .modal-content {
+            background: var(--card-bg); padding: 40px; border-radius: 25px; width: 90%; max-width: 450px; text-align: center; border: 1px solid var(--accent);
+            transform: scale(0.7); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal.show .modal-content { transform: scale(1); }
+        
+    </style>
+</head>
+<body>
+
+    <div class="theme-switch" onclick="document.body.classList.toggle('light-theme')">
+        <div></div>
+    </div>
+
+    <div class="hero-container reveal">
+        <header class="hero">
+            <h1>Осінь Першокурсника 2026</h1>
+            <a href="javascript:void(0)" class="btn-ticket" onclick="openTicketModal()">Придбати квиток</a>
+        </header>
+    </div>
+
+    <div class="apollo-quote reveal">
+        <div class="quote-track">
+            <div class="quote-item">НЛТУ — ЦЕ ТВОЯ РОДИНА • ДОНАТЬ НА ЗСУ 🇺🇦 • ПІДТРИМАЙ СВІЙ ІНСТИТУТ • РАЗОМ ДО ПЕРЕМОГИ •</div>
+            <div class="quote-item">НЛТУ — ЦЕ ТВОЯ РОДИНА • ДОНАТЬ НА ЗСУ 🇺🇦 • ПІДТРИМАЙ СВІЙ ІНСТИТУТ • РАЗОМ ДО ПЕРЕМОГИ •</div>
+        </div>
+    </div>
+
+    <section class="showcase reveal">
+        <div class="laptop-container">
+            <div class="scrolling-image">
+                <img src="photo_2026-04-22_00-56-37.jpg" alt="1">
+                <img src="photo_2026-04-22_00-35-53.jpg" alt="2">
+                <img src="photo_2026-04-22_00-49-56.jpg" alt="3">
+            </div>
+        </div>
+        <div class="laptop-base"></div>
+    </section>
+
+    <div class="program-btns">
+        <button class="p-btn" onclick="openModal('creative')">Що таке осінь першокурсника</button>
+        <button class="p-btn" onclick="openModal('battle')">Боротьба за Кубок</button>
+        <button class="p-btn" onclick="openModal('final')">Фінал</button>
+    </div>
+
+    <section class="reviews reveal">
+        <div class="message msg-left"><strong>ІКНІТ, Віталій:</strong> Це був кращий вечір за весь семестр! 🔥</div>
+        <div class="message msg-right"><strong>ІЛСПГ, Олена:</strong> Актив — це справжня родина! 🧡</div>
+        <div class="message msg-right"><strong>ІДТД, Софія:</strong> Я щаслива, що пов'язала своє життя з НЛТУ! 😘</div>
+    </section>
+
+    <section class="faq-section reveal">
+
+        <h2 style="text-align: center; margin-bottom: 30px; font-weight: 900;">Поширені запитання</h2>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+
+            <div class="faq-header"><span>Де і коли буде відбуватись подія?</span> <div class="plus-icon">+</div></div>
+
+            <div class="faq-answer">Подія пройде у стінах нашого рідного НЛТУ України, а саме — у головному Конференц-залі. Це саме те місце, де народжується драйв! Точну дату та час ми тримаємо в секреті до останнього, тому вмикай сповіщення в нашому Instagram, щоб не проґавити офіційний анонс у Stories!</div>
+
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+
+            <div class="faq-header"><span>Яка ціна квитку та куди йдуть кошти?</span> <div class="plus-icon">+</div></div>
+
+            <div class="faq-answer">Вартість квитка становить 200 грн. Але пам’ятай, що це не просто плата за вхід — це твій особистий внесок у велику справу. 100% зібраних коштів ми передаємо на потреби ЗСУ. Твій відпочинок конвертується у допомогу нашим захисникам, тому кожен квиток — це крок до перемоги! 🇺🇦</div>
+
+        </div>
+ <div class="faq-item" onclick="this.classList.toggle('active')">
+
+            <div class="faq-header"><span>Хто може брати участь у заході?</span> <div class="plus-icon">+</div></div>
+
+            <div class="faq-answer">Ми чекаємо на кожного першокурсника, який відчуває в собі вогонь! Якщо ти активний, талановитий або просто хочеш гідно представити свій інститут — ти саме той, хто нам потрібен. Збирай команду активістів, готуй свій найкращий номер і доводи, що саме твій факультет заслуговує на Кубок!</div>
+
+        </div>
+    </section>
+
+    <section class="feedback reveal">
+    <h2>Залишилися запитання?</h2>
+    <p style="margin-bottom: 25px; opacity: 0.8;">Ми завжди на зв'язку у Direct</p>
+    <a href="https://www.instagram.com/nltu_unfu/" target="_blank" class="insta-btn">
+        <i class="fab fa-instagram"></i> Написати в Instagram
+    </a>
+    <div class="social-icons">
+        <a href="https://www.instagram.com/nltu_unfu/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@iknit.nltu?_r=1&_t=ZS-95jXrZEoiiC" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+</section>
+
+    <footer class="reveal">
+        <div class="footer-logo">Разом до перемоги UA</div>
+        <p>© 2026 НЛТУ України</p>
+    </footer>
+
+    <div id="infoModal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+    <script>
+       const m = document.getElementById('infoModal');
+const mBody = document.getElementById('modalBody');
+
+// 1. ВІКНО РЕЄСТРАЦІЇ
+function openTicketModal() {
+    mBody.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom: 15px;">Реєстрація</h2>
+        <input type="text" placeholder="ПІБ" style="width:100%; padding:12px; margin-bottom:10px; border-radius:10px; border:1px solid #444; background:#222; color:#fff;">
+        <input type="text" placeholder="Номер телефону" style="width:100%; padding:12px; margin-bottom:10px; border-radius:10px; border:1px solid #444; background:#222; color:#fff;">
+        <input type="email" placeholder="Пошта" style="width:100%; padding:12px; margin-bottom:15px; border-radius:10px; border:1px solid #444; background:#222; color:#fff;">
+        <button class="p-btn" style="width:100%" onclick="showPayment()">Придбати</button>
+    `;
+    m.style.display = 'flex';
+    setTimeout(() => m.classList.add('show'), 10);
+}
+
+// 2. ВІКНО РЕКВІЗИТІВ
+function showPayment() {
+    const cardNum = "4441 1144 " + Math.floor(1000+Math.random()*8999) + " " + Math.floor(1000+Math.random()*8999);
+    mBody.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom: 15px;">Реквізити на оплату</h2>
+        <p style="margin-bottom:10px;">Сума: 200 грн (на ЗСУ 🇺🇦)</p>
+        <div style="background:#222; padding:15px; border-radius:10px; font-family:monospace; margin-bottom:15px; border:1px dashed var(--accent); font-size:1.1rem;">
+            ${cardNum}<br><small>Отримувач: Студрада НЛТУ</small>
+        </div>
+        <button class="p-btn" style="width:100%" onclick="showFinal()">Я придбав/ла</button>
+    `;
+}
+
+// 3. ФІНАЛЬНЕ ВІКНО
+function showFinal() {
+    mBody.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom: 15px;">Дякуємо!</h2>
+        <p>Ми з вами зв'яжемось та онлайн-квиток надішлемо вам на пошту.</p>
+        <button class="p-btn" style="margin-top:20px;" onclick="closeModal()">Закрити</button>
+    `;
+}
+
+// ДЛЯ ІНШИХ КНОПОК
+function openModal(id) {
+    const data = {
+        'creative': { title: 'Що таке осінь першокурсника', desc: 'це головна щорічна подія Лісотеху, де першокурсники змагаються за кубок університету через творчі виступи, танці та драйв. Це свято єдності, що заряджає на весь навчальний рік та об`єднує студентів заради спільної мети — 100% зібраних коштів від продажу квитків йдуть на підтримку ЗСУ' },
+        'battle': { title: 'Боротьба за Кубок', desc: 'це головна інтрига вечора! Це запекле протистояння між інститутами НЛТУ, де оцінюється не лише виступ на сцені, а й згуртованість команди, підтримка вболівальників та вміння бути єдиним цілим. Переможець отримає почесний Кубок, що стане доказом того, що саме ваш інститут — найкрутіша сила Лісотеху 2026!' },
+        'final': { title: 'Фінал', desc: 'момент істини! Оголошення переможців, вручення Кубка та велике спільне фото. Це фінальний акорд вечора, де ми відзначимо найкращих та підібємо підсумки нашого благодійного збору. Будь там, щоб розділити тріумф свого інституту' }
+    };
+    mBody.innerHTML = `<h2 style="color:var(--accent); margin-bottom:15px;">${data[id].title}</h2><p>${data[id].desc}</p>`;
+    m.style.display = 'flex';
+    setTimeout(() => m.classList.add('show'), 10);
+}
+
+function closeModal() {
+    m.classList.remove('show');
+    setTimeout(() => m.style.display = 'none', 400);
+}
+
+// ТВОЯ АНІМАЦІЯ ПОЯВИ
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { 
+        if (entry.isIntersecting) entry.target.classList.add('active'); 
+        else entry.target.classList.remove('active');
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
